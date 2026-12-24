@@ -109,7 +109,7 @@ public sealed class SunshineService : IDisposable
     public SunshineService()
     {
         _github = new HttpClient { Timeout = TimeSpan.FromSeconds(45) };
-        _github.DefaultRequestHeaders.UserAgent.ParseAdd("HoshiOto/0.1.6");
+        _github.DefaultRequestHeaders.UserAgent.ParseAdd("HoshiOto/0.1.0");
         _github.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
 
         var handler = new HttpClientHandler

@@ -1,13 +1,13 @@
 # Sunshine 一键部署 / 配置：方案与可行性记录
 
-> 更新：**星音·逸 v0.1.6** 合并「显示与声音」页、新增 4 个音画效果与 2 个视觉主题、窗口固定 1600×1000，并完成字体/WOFF2 体积优化。下面的历史记录保留。
+> 更新：**星音·逸 v0.1.0 公开发布版** 合并「显示与声音」页、新增 4 个音画效果与 2 个视觉主题、窗口固定 1600×1000，并完成字体/WOFF2 体积优化。内部迭代版本 v0.1.1–v0.1.6 的历史记录保留在下方。
 
 ## v0.1.6 更新与实测
 
 - **显示与声音合并页**：原 `#page-audio` 移除，侧栏只保留「显示与声音」（页面 id `page-screen`），音频设置卡片并排到右侧，底部保留锁屏与分辨率切换。`PAGE_META` 移除 `audio`；`goPage('audio')` 兼容跳转到合并页。新增 `AV_PRESETS`（桌面 / 静音串流 / 沉浸游戏 / 客厅共享）。实测点击「桌面模式」后 `config.json` 写入 `autoScreenOff=false, audioMode=both`；点「沉浸游戏」恢复用户原先的 `true, stream`。
 - **固定窗口**：`SetupInitialBounds` 固定 1600×1000 并居中，`MinimumSize=MaximumSize=1600×1000`；去除 `WS_THICKFRAME` 附加样式、禁用最大化按钮与 JS 边缘缩放、`ToggleMaximize`/`BeginNativeResize` 置空。实测 WebView `innerWidth=1600`、`innerHeight=1000`，导航 5 项，窗口无最大化按钮；用户所在 125% 缩放下物理窗口约 1600×1000（DPI 虚拟化读数 1280×800）。
 - **新增视觉主题**：奶油粉 / 简约白 / 简约黑 / **暖阳** / **森绿**（5 选 1，`uiTheme` 接受 `warm` 与 `forest`）。暖阳基于白色主题加 `hue-rotate(-155deg)` 暖化；森绿基于粉色主题加 `hue-rotate(125deg)`。实测切换后 body class 分别为 `theme-white theme-warm` / `theme-forest`、滤镜生效并写入配置，最后切回粉色。
-- **体积优化**：用 fontTools 以 HTML/JS/CSS 中实际使用字符为子集并转 WOFF2：LXGW WenKai 25.49MB→0.11MB、Noto Sans SC 17.77MB→0.16MB、Cormorant Garamond 1.92MB→0.07MB，Outfit 未被引用已移除；`wwwroot` 43.5MB→0.6MB。实际发布主程序 91.84MB→67.14MB。实测浏览器四个字体 `loaded`、中文显示正常。
+- **体积优化**：用 fontTools 以 HTML/JS/CSS 中实际使用字符为子集并转 WOFF2：LXGW WenKai 25.49MB→0.11MB、Noto Sans SC 17.77MB→0.16MB、Cormorant Garamond 1.92MB→0.07MB，Outfit 未被引用已移除；`wwwroot` 43.5MB→0.6MB。实际发布主程序 91.84MB→67.14MB，安装包 104.4MB→62.7MB，绿色 zip 111.1MB→62.1MB。实测浏览器四个字体 `loaded`、中文显示正常。
 - **图标/白边历史**：v0.1.5 用 WM_NCCALCSIZE 修复白边；v0.1.6 去掉 thick frame 后窗口彻底固定，仍保留该处理。
 
 ## v0.1.5 更新

@@ -1,6 +1,6 @@
 ﻿; 星音·逸 安装程序 (Inno Setup)
 #define MyAppName "星音·逸"
-#define MyAppVersion "0.1.6"
+#define MyAppVersion "0.1.0"
 #define MyAppPublisher "星音·逸"
 #define MyAppURL "https://space.bilibili.com/496646974"
 #define MyAppExeName "星音·逸.exe"
@@ -14,7 +14,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-VersionInfoVersion=0.1.6.0
+VersionInfoVersion=0.1.0.0
 VersionInfoDescription={#MyAppName} 安装程序
 VersionInfoProductName={#MyAppName}
 VersionInfoProductVersion={#MyAppVersion}
@@ -26,7 +26,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=E:\AI\HoshiOto\installer\output
-OutputBaseFilename=星音·逸-Setup-v0.1.6
+OutputBaseFilename=星音·逸-Setup-v0.1.0
 SetupIconFile=E:\AI\HoshiOto\src\HoshiOto\Assets\hoshioto.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}

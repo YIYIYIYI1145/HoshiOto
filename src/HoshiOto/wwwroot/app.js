@@ -160,7 +160,7 @@
     $$('.ui-theme-opt').forEach((b) => b.classList.toggle('selected', b.dataset.value === uiTheme));
 
     // ----- version
-    const ver = 'v' + (s.version || '0.1.6');
+    const ver = 'v' + (s.version || '0.1.0');
     setText($('#versionSide'), ver);
     setText($('#versionSettings'), ver);
     $$('.pagefoot .ver').forEach((el) => setText(el, ver));
@@ -1065,7 +1065,7 @@
         { time: '02:24:17', text: '检测到串流开始' },
         { time: '02:10:42', text: '串流结束 · 已恢复音频并唤醒显示器' },
       ],
-      version: '0.1.6',
+      version: '0.1.0',
       notice: '',
       testing: false,
       currentDefaultId: HP_ID,

@@ -2,9 +2,11 @@
 
 > 面向 **Sunshine + Moonlight** 的 Windows 桌面串流控制台：自动管理串流时的显示、声音、屏幕键盘，集成 Sunshine 一键部署、Web API 配置、PIN 配对与 Moonlight 官方下载入口。
 
-**当前版本 v0.1.6** —— 显示与声音合并页 · 音画效果预设 · 固定 1600×1000 窗口 · 暖阳/森绿主题 · 体积优化
+**当前版本 v0.1.0** —— 显示与声音合并页 · 音画效果预设 · 固定 1600×1000 窗口 · 暖阳/森绿主题 · 体积优化
 
-![显示与声音合并页](designs/shots/星音逸-v0.1.6-显示与声音.png)
+> 版本说明：公开发布版本号统一为 **v0.1.0**；下文 v0.1.1–v0.1.6 为内部迭代记录，仅作开发历史参考。
+
+![显示与声音合并页](designs/shots/星音逸-v0.1.0-显示与声音.png)
 
 ## 功能一览
 
@@ -15,7 +17,7 @@
 - **音画合并页**：显示与声音整合为同一页，4 个「音画效果」预设一键应用；原有的全部细项设置保留。
 - **5 套主题**：奶油粉 / 简约白 / 简约黑 / 暖阳 / 森绿。
 - **固定窗口**：1600×1000，不可缩放、不可最大化；无边框白边修复。
-- **轻量**：UI 字体子集化并转为 WOFF2；`wwwroot` 从约 43.5 MB 降到约 0.6 MB，主程序从约 91.8 MB 降到约 67.1 MB。
+- **轻量**：UI 字体子集化并转为 WOFF2；`wwwroot` 从约 43.5 MB 降到约 0.6 MB，主程序从约 91.8 MB 降到约 67.1 MB；安装包从约 104.4 MB 降到约 62.7 MB，绿色 zip 从约 111.1 MB 降到约 62.1 MB。
 
 ## v0.1.6 更新
 
@@ -28,7 +30,7 @@
   - 已实测点击「桌面模式」写入 `autoScreenOff=false, audioMode=both`，再点「沉浸游戏」恢复 `true, stream`。
 - **固定窗口大小**：主窗口固定为 **1600×1000**，移除最大化按钮、禁用边缘缩放与最大化；实测 WebView `innerWidth=1600 / innerHeight=1000`。窗口居中显示，拖动标题栏位置不受影响。
 - **新增主题「暖阳」与「森绿」**：设置 → 界面主题现在共 5 项；实测切换写入 `uiTheme: warm / forest`，对应页面 body class 与滤镜生效，再切回粉色恢复正常。
-- **体积优化**：LXGW WenKai 由 25.5 MB 子集化为 0.11 MB、Noto Sans SC 由 17.8 MB 子集化为 0.16 MB、Cormorant Garamond 两档由 1.9 MB 子集化为 0.07 MB（均 WOFF2）；已实测浏览器 4 个 @font-face 全部 loaded，中文/标题显示正常。
+- **体积优化**：LXGW WenKai 由 25.5 MB 子集化为 0.11 MB、Noto Sans SC 由 17.8 MB 子集化为 0.16 MB、Cormorant Garamond 两档由 1.9 MB 子集化为 0.07 MB（均 WOFF2）；已实测浏览器 4 个 @font-face 全部 loaded，中文/标题显示正常。成品安装包 62.7 MB（原 104.4 MB）、绿色 zip 62.1 MB（原 111.1 MB）。
 - 预览：`index.html?preview=1&page=screen&theme=warm|forest` 可查看合并页与新主题。
 
 ## v0.1.5 更新
@@ -72,12 +74,12 @@
 
 ## 运行
 
-- **安装包（推荐）**：双击 `星音·逸-Setup-v0.1.6.exe`，按向导下一步即可。安装到当前用户目录 `%LOCALAPPDATA%\Programs\星音·逸`（无需管理员权限），创建**桌面快捷方式**、**开始菜单项**及卸载项（设置 → 应用，或开始菜单「卸载 星音·逸」）。卸载不会删除 `%APPDATA%\HoshiOto` 里的个人设置。
-- 也可解压 `星音·逸-v0.1.6-win-x64.zip` 后直接双击 `星音·逸.exe`（绿色版，自包含，无需安装 .NET）。
+- **安装包（推荐）**：双击 `星音·逸-Setup-v0.1.0.exe`，按向导下一步即可。安装到当前用户目录 `%LOCALAPPDATA%\Programs\星音·逸`（无需管理员权限），创建**桌面快捷方式**、**开始菜单项**及卸载项（设置 → 应用，或开始菜单「卸载 星音·逸」）。卸载不会删除 `%APPDATA%\HoshiOto` 里的个人设置。
+- 也可解压 `星音·逸-v0.1.0-win-x64.zip` 后直接双击 `星音·逸.exe`（绿色版，自包含，无需安装 .NET）。
 - 主界面侧栏标语已从「SUNSHINE 串流伴侣」改为 **「SUNSHINE 串流助手」**（窗口/托盘标题同步）。
 - 设置页 →「文件与设备」新增 **关于作者**：`Bilibili · space.bilibili.com/496646974`，点「打开主页」在默认浏览器打开 `https://space.bilibili.com/496646974`。修复：前端命令白名单补上 `openAuthor`；已实测用默认 Edge 打开作者主页。
 
-- 解压 `星音·逸-v0.1.6-win-x64.zip` 后双击 **`星音·逸.exe`**（自包含，无需安装 .NET）。
+- 解压 `星音·逸-v0.1.0-win-x64.zip` 后双击 **`星音·逸.exe`**（自包含，无需安装 .NET）。
 - `wwwroot/` 必须与 exe 放在同一目录。
 - 关闭窗口默认最小化到托盘；真正退出：托盘右键 →「退出星音·逸」。
 - 配置：`%APPDATA%\HoshiOto\config.json`；日志：`%LOCALAPPDATA%\HoshiOto\hoshioto.log`
@@ -155,5 +157,5 @@ dotnet publish -c Release -r win-x64 --self-contained true `
 
 - 编译器：Inno Setup 7.x（`ISCC.exe`）。
 - 脚本：`installer\HoshiOto.iss`；`PrivilegesRequired=lowest`（按用户安装），`DefaultDirName={localappdata}\Programs\星音·逸`。
-- 生成：`iscc installer\HoshiOto.iss` → `installer\output\星音·逸-Setup-v0.1.6.exe`。
+- 生成：`iscc installer\HoshiOto.iss` → `installer\output\星音·逸-Setup-v0.1.0.exe`。
 - 已做静默安装/卸载冒烟测试，并实际安装到默认目录后用桌面快捷方式对应的 exe 启动验证；自动启动注册表也已指向安装后的路径。

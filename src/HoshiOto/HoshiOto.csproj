@@ -13,8 +13,8 @@
     <ApplicationIcon>Assets\hoshioto.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>0.1.6</Version>
-    <FileVersion>0.1.6.0</FileVersion>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
     <Product>星音·逸</Product>
     <AssemblyTitle>星音·逸 · Sunshine 串流助手</AssemblyTitle>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
