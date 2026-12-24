@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星音·逸 屏幕键盘</title>
+<link rel="stylesheet" href="keyboard.css">
+</head>
+<body class="theme-white">
+<div class="kb-shell">
+  <div class="kb" id="kb">
+    <div class="kb-bar" id="kbBar" title="按住空白处拖动键盘">
+      <div class="kb-bar-actions">
+        <button class="bar-btn" id="btnClip" type="button" title="剪贴板历史">剪贴板</button>
+        <button class="bar-btn" id="btnHide" type="button" title="收起键盘">收起</button>
+      </div>
+    </div>
+    <div class="kb-keys" id="kbKeys"></div>
+    <div class="alt-picker" id="altPicker"></div>
+    <div class="kb-toast" id="kbToast"></div>
+    <div class="clip-panel hidden" id="clipPanel">
+      <div class="clip-head">
+        <span class="clip-title">剪贴板历史</span>
+        <span class="clip-sub">点一下直接粘贴到输入框</span>
+        <button class="clip-action" id="clipClear" type="button">清空</button>
+        <button class="clip-action" id="clipClose" type="button">关闭</button>
+      </div>
+      <div class="clip-list" id="clipList"></div>
+    </div>
+  </div>
+</div>
+<script src="keyboard.js"></script>
+</body>
+</html>

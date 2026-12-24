@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星音 HoshiOto · 概念 A「樱雾茶会」</title>
+<style>
+@font-face{font-family:'LXGW WenKai';src:url('../assets/fonts/LXGWWenKai-Regular.ttf') format('truetype');font-weight:400;}
+@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/CormorantGaramond.ttf') format('truetype');font-weight:300 700;font-style:normal;}
+@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/CormorantGaramond.ttf') format('truetype');font-weight:300 700;font-style:italic;}
+:root{
+  --ink:#5a4049; --muted:#9d818b; --rose:#d3809c; --rose-deep:#b25e7e; --rose-soft:#fbe9ee;
+  --line:#f0d8dd; --card:rgba(255,252,249,.82); --sage:#8fb4a0; --gold:#d3ac70;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1600px;height:1000px;overflow:hidden;}
+body{font-family:'Noto Sans SC','Microsoft YaHei UI',sans-serif;color:var(--ink);
+  background:
+   radial-gradient(1000px 640px at 88% -8%, #fde3ea 0%, rgba(253,227,234,0) 62%),
+   radial-gradient(900px 620px at 100% 104%, #e4f1e7 0%, rgba(228,241,231,0) 60%),
+   linear-gradient(135deg,#fdf8f3 0%,#faefee 55%,#f9eef0 100%);}
+.app{width:1600px;height:1000px;display:flex;position:relative;overflow:hidden;}
+
+/* ===== decorative petals in the main area ===== */
+.petal-deco{position:absolute;pointer-events:none;z-index:0;}
+.petal-deco.a{right:28px;top:8px;width:110px;height:80px;opacity:.55;transform:rotate(10deg);}
+.petal-deco.b{left:300px;bottom:16px;width:86px;height:90px;opacity:.45;}
+
+/* ===== sidebar ===== */
+.side{width:258px;flex:none;height:1000px;position:relative;z-index:2;padding:34px 22px 26px;
+  background:linear-gradient(168deg,#d98da5 0%,#e5a7b9 46%,#efc3cc 100%);
+  color:#fffaf7;display:flex;flex-direction:column;overflow:hidden;}
+.side:before{content:"";position:absolute;inset:13px;border:1px solid rgba(255,255,255,.32);border-radius:24px;pointer-events:none;}
+.side:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.20) 1px, transparent 1.4px);background-size:19px 19px;opacity:.55;}
+.side > *{position:relative;z-index:1;}
+.side-flower{position:absolute;right:-40px;bottom:120px;width:230px;height:230px;opacity:.20;z-index:0;pointer-events:none;}
+
+.brand{display:flex;align-items:center;gap:13px;padding:2px 8px 0;}
+.brand svg{width:52px;height:52px;flex:none;}
+.brand-cn{display:block;font-family:'LXGW WenKai',serif;font-size:31px;line-height:1.05;letter-spacing:.12em;color:#fffdfb;text-shadow:0 2px 10px rgba(140,60,90,.25);}
+.brand-en{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;letter-spacing:.08em;color:rgba(255,250,246,.9);margin-top:2px;}
+.side-tag{margin:13px 10px 0;font-size:11.5px;letter-spacing:.24em;color:rgba(255,250,247,.78);}
+.side-rule{height:1px;margin:24px 8px 22px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));}
+
+nav{display:flex;flex-direction:column;gap:7px;padding:0 2px;}
+.nav-item{display:flex;align-items:center;gap:12px;height:50px;padding:0 16px;border-radius:15px;color:rgba(255,250,248,.94);font-size:15px;letter-spacing:.04em;}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+.nav-item.active{background:linear-gradient(180deg,#fffdfb 0%,#fff6f2 100%);color:var(--rose-deep);font-weight:700;box-shadow:0 10px 22px rgba(140,60,90,.22), inset 0 0 0 1px rgba(255,255,255,.9);}
+.nav-item .mini{margin-left:auto;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.24);color:#fffaf6;}
+.nav-item.active .mini{background:#fbe5ea;color:var(--rose);}
+
+.side-quote{margin-top:auto;margin:auto 2px 20px;padding:18px 18px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(255,252,248,.26),rgba(255,252,248,.12));border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(2px);}
+.quote-moon{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:6px;}
+.quote-moon svg{width:34px;height:28px;}
+.quote-jp{font-family:'LXGW WenKai',serif;font-size:14px;letter-spacing:.02em;color:#fffcf9;}
+.quote-cn{margin-top:4px;font-size:12px;letter-spacing:.06em;color:rgba(255,250,247,.82);}
+.side-foot{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.05em;color:rgba(255,250,247,.78);text-align:center;padding-bottom:2px;}
+
+/* ===== main ===== */
+.main{flex:1;height:1000px;position:relative;z-index:1;padding:0 36px 24px 34px;display:flex;flex-direction:column;}
+.top{height:78px;display:flex;align-items:center;justify-content:space-between;flex:none;}
+.crumb{display:flex;align-items:baseline;gap:12px;}
+.crumb h2{font-family:'LXGW WenKai',serif;font-weight:400;font-size:23px;letter-spacing:.14em;color:var(--ink);}
+.crumb span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;letter-spacing:.08em;color:#b5929c;}
+.top-right{display:flex;align-items:center;gap:16px;}
+.sun-pill{display:flex;align-items:center;gap:9px;height:34px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid #ecd3d8;font-size:12.5px;letter-spacing:.03em;color:#7d646e;box-shadow:0 4px 14px rgba(200,140,160,.08);}
+.sun-pill .dot{width:8px;height:8px;border-radius:50%;background:#8cb89b;box-shadow:0 0 0 4px rgba(140,184,155,.16);}
+.winctl{display:flex;gap:7px;}
+.wbtn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid #ead2d8;display:flex;align-items:center;justify-content:center;color:#a78390;}
+.wbtn svg{width:11px;height:11px;stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:round;}
+.wbtn.close{background:#f9e1e6;color:#c77b92;}
+
+.hero{position:relative;flex:none;height:298px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(108deg,#fffaf6 0%,#fdecef 46%,#f9e2e8 100%);
+  border:1px solid rgba(226,167,183,.45);
+  box-shadow:0 24px 50px -24px rgba(186,114,136,.38), inset 0 1px 0 rgba(255,255,255,.9);}
+.hero:before{content:"";position:absolute;left:-60px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 68%);pointer-events:none;}
+.hero:after{content:"";position:absolute;inset:10px;border-radius:20px;border:1px solid rgba(255,255,255,.55);pointer-events:none;}
+.hero-copy{position:relative;z-index:2;padding:25px 0 0 40px;width:700px;}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14.5px;letter-spacing:.22em;color:#b8748b;}
+.eyebrow:before{content:"";width:34px;height:1px;background:#d7a7b4;}
+.hero h1{font-family:'LXGW WenKai',serif;font-weight:400;font-size:35px;line-height:1.32;letter-spacing:.04em;color:#5c3f49;margin-top:10px;}
+.hero h1 em{font-style:normal;color:var(--rose-deep);position:relative;}
+.hero h1 em:after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:7px;border-radius:50%;background:rgba(226,150,172,.22);z-index:-1;}
+.hero-sub{margin-top:8px;font-size:13.5px;letter-spacing:.05em;color:#9a7b86;}
+.hero-chips{display:flex;gap:10px;margin-top:12px;}
+.chip{display:flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(222,167,181,.55);font-size:12px;letter-spacing:.02em;color:#93616f;white-space:nowrap;}
+.chip svg{width:15px;height:15px;stroke:#c3768f;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.hero-foot{display:flex;align-items:center;gap:18px;margin-top:13px;}
+.timer{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;color:#967682;}
+.timer b{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:.05em;color:#7e5664;}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 rgba(211,128,156,.5);animation:pulse 1.9s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(211,128,156,.45);}70%{box-shadow:0 0 0 7px rgba(211,128,156,0);}100%{box-shadow:0 0 0 0 rgba(211,128,156,0);}}
+.ghost{height:36px;padding:0 20px;border-radius:999px;border:1px solid #dda1b3;background:rgba(255,255,255,.8);color:#b25e7e;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;letter-spacing:.05em;display:flex;align-items:center;gap:7px;box-shadow:0 6px 14px rgba(200,120,145,.15);}
+.ghost svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.hero-art{position:absolute;right:15px;top:0;width:596px;height:298px;z-index:1;pointer-events:none;}
+.hero-art img{width:100%;height:100%;display:block;}
+.page-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b096a0;margin-top:auto;padding:0 6px 2px;letter-spacing:.05em;}
+.page-foot em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.03em;}
+
+/* ===== section heads ===== */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin:19px 4px 10px;flex:none;}
+.sec-title{display:flex;align-items:center;gap:11px;}
+.sec-title .orn{width:18px;height:18px;color:var(--rose);}
+.sec-title h3{font-family:'LXGW WenKai',serif;font-weight:400;font-size:24px;letter-spacing:.12em;color:var(--ink);}
+.sec-title .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;letter-spacing:.08em;color:#ba94a0;margin-left:2px;}
+.hint{font-size:12px;letter-spacing:.03em;color:#aa8b95;display:flex;align-items:center;gap:7px;}
+.hint:before{content:"";width:4px;height:4px;border-radius:50%;background:#d9a6b5;}
+
+.card{background:var(--card);border:1px solid rgba(232,199,206,.75);border-radius:24px;
+  box-shadow:0 16px 36px -22px rgba(180,110,130,.35), inset 0 1px 0 rgba(255,255,255,.95);}
+.audio-card{flex:none;padding:17px 22px 17px;display:flex;flex-direction:column;gap:14px;}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.mode{position:relative;display:flex;align-items:center;gap:14px;height:84px;padding:0 18px;border-radius:17px;
+  background:linear-gradient(180deg,#fdf6f4,#fbf0ef);border:1.5px solid rgba(236,214,215,.9);}
+.mode .m-ico{width:46px;height:46px;border-radius:50%;background:#f8e5e9;display:flex;align-items:center;justify-content:center;flex:none;}
+.mode .m-ico svg{width:23px;height:23px;stroke:#b9788a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.mode .m-name{font-family:'LXGW WenKai',serif;font-size:19px;letter-spacing:.06em;color:#5b3f49;line-height:1.2;display:flex;align-items:center;gap:8px;}
+.mode .m-desc{font-size:11.5px;letter-spacing:.02em;color:#a18690;margin-top:4px;}
+.mode .pick{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #dcc0c7;display:flex;align-items:center;justify-content:center;flex:none;}
+.mode .pick svg{width:11px;height:11px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
+.mode.selected{background:linear-gradient(160deg,#fffdfb 0%,#fdeef1 100%);border-color:#dd9bb0;box-shadow:0 12px 24px -10px rgba(203,123,148,.35), inset 0 0 0 3px rgba(255,255,255,.7);}
+.mode.selected .m-ico{background:linear-gradient(150deg,#e9a4b9,#d6839e);}
+.mode.selected .m-ico svg{stroke:#fffdfb;}
+.mode.selected .pick{background:var(--rose);border-color:var(--rose);}
+.mode.selected .pick svg{opacity:1;}
+.mode.selected .m-name{color:#a95576;}
+.tag-rec{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:.1em;font-weight:500;color:#b76a83;background:#fbe2e8;border-radius:999px;padding:2px 7px;line-height:1.5;}
+
+.divider{height:1px;background:linear-gradient(90deg,rgba(226,196,202,0),rgba(226,196,202,.9) 12%,rgba(226,196,202,.9) 88%,rgba(226,196,202,0));flex:none;}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.device{display:flex;align-items:center;gap:12px;height:58px;padding:0 16px;border-radius:15px;background:rgba(255,255,255,.62);border:1px solid rgba(236,216,217,.9);}
+.device .d-ico{width:36px;height:36px;border-radius:12px;background:#fae8ec;display:flex;align-items:center;justify-content:center;flex:none;}
+.device .d-ico svg{width:19px;height:19px;stroke:#b9788a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.dev-k{font-size:10.5px;letter-spacing:.14em;color:#b18e99;display:flex;align-items:center;gap:6px;}
+.dev-v{font-size:13.5px;letter-spacing:.02em;color:#604651;margin-top:2px;}
+.chev{margin-left:auto;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fbf0f1;flex:none;}
+.chev svg{width:10px;height:10px;stroke:#b28896;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+.bottom{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;margin-top:16px;flex:none;}
+.bottom .card{padding:20px 24px 18px;}
+.card-head{display:flex;align-items:flex-start;gap:12px;}
+.sc-ico{width:38px;height:38px;border-radius:13px;background:linear-gradient(150deg,#fbe6ec,#f6d6df);display:flex;align-items:center;justify-content:center;flex:none;}
+.sc-ico svg{width:20px;height:20px;stroke:#b76e86;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.card-head h3{font-family:'LXGW WenKai',serif;font-weight:400;font-size:21px;letter-spacing:.08em;color:var(--ink);display:flex;align-items:center;gap:9px;line-height:1.3;}
+.card-head p{font-size:12px;letter-spacing:.02em;color:#a08590;margin-top:5px;line-height:1.5;}
+.badge{font-family:'Noto Sans SC',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.04em;border-radius:999px;padding:2.5px 9px;line-height:1.4;display:inline-flex;align-items:center;gap:4px;}
+.badge.ok{background:#e7f2ea;color:#5f8c76;border:1px solid #cfe4d6;}
+.badge.soon{background:#fcf1dc;color:#a8844b;border:1px solid #f0ddb6;}
+.toggle{margin-left:auto;margin-top:4px;width:46px;height:26px;border-radius:999px;background:linear-gradient(90deg,#dda0b2,#d68da4);position:relative;flex:none;box-shadow:inset 0 1px 3px rgba(150,70,95,.25);}
+.toggle i{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fffdfb;box-shadow:0 2px 5px rgba(150,80,100,.3);}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;}
+.method{display:flex;align-items:center;gap:10px;height:56px;padding:0 15px;border-radius:14px;border:1.5px solid rgba(233,213,214,.95);background:rgba(253,247,245,.8);text-align:left;}
+.method b{font-family:'LXGW WenKai',serif;font-weight:400;font-size:15.5px;letter-spacing:.04em;color:#644854;display:block;line-height:1.25;}
+.method span.m-sub{display:block;font-size:10.5px;color:#aa8e98;margin-top:2px;letter-spacing:.02em;}
+.method .radio{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #d9bdc4;position:relative;flex:none;}
+.method.sel{border-color:#dc9db0;background:linear-gradient(160deg,#fffdfb,#fdeef1);box-shadow:0 8px 16px -10px rgba(200,120,145,.4);}
+.method.sel b{color:#a95576;}
+.method.sel .radio{border-color:var(--rose);background:var(--rose);}
+.method.sel .radio:after{content:"";position:absolute;left:5px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(42deg);}
+.fine{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:11.5px;letter-spacing:.03em;color:#9f8590;}
+.fine svg{width:14px;height:14px;stroke:#b28a98;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;margin-top:12px;}
+.feat{display:flex;align-items:center;gap:9px;height:43px;padding:0 12px;border-radius:13px;background:rgba(253,245,244,.8);border:1px solid #f1e0e1;font-size:12.5px;letter-spacing:.02em;color:#715761;}
+.feat svg{width:17px;height:17px;stroke:#bb8b9a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+.feat .lock{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#e2c2cb;}
+.soon-note{margin-top:11px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13.5px;letter-spacing:.03em;color:#b3949e;display:flex;align-items:center;gap:8px;}
+.soon-note:before{content:"";width:16px;height:1px;background:#d9bcc4;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <svg class="side-flower" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.2" opacity=".5">
+      <g transform="translate(100 100)">
+        <g id="sf"><ellipse rx="33" ry="56" cy="-44"/><ellipse rx="33" ry="56" cy="-44" transform="rotate(60)"/><ellipse rx="33" ry="56" cy="-44" transform="rotate(120)"/><ellipse rx="33" ry="56" cy="-44" transform="rotate(180)"/><ellipse rx="33" ry="56" cy="-44" transform="rotate(240)"/><ellipse rx="33" ry="56" cy="-44" transform="rotate(300)"/></g>
+        <circle r="17"/>
+        <circle r="72" stroke-dasharray="1 7" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <div class="brand">
+      <svg viewBox="0 0 56 56">
+        <defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#fbe9e4"/></linearGradient></defs>
+        <circle cx="28" cy="28" r="27" fill="url(#lgA)"/>
+        <circle cx="28" cy="28" r="24.5" fill="none" stroke="#e6b6c2" stroke-width="1"/>
+        <path d="M26 11 C28.2 21.2 31.8 24.8 42 27 C31.8 29.2 28.2 32.8 26 43 C23.8 32.8 20.2 29.2 10 27 C20.2 24.8 23.8 21.2 26 11 Z" fill="#d787a2"/>
+        <circle cx="41" cy="14.5" r="2.2" fill="#e7bb7f"/>
+        <path d="M39 34 C42 34 44 36 44 39" stroke="#d787a2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="brand-cn">星音</span>
+        <span class="brand-en">HoshiOto</span>
+      </div>
+    </div>
+    <div class="side-tag">SUNSHINE 串流伴侣</div>
+    <div class="side-rule"></div>
+
+    <nav>
+      <div class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V19h11.6V9.8"/><path d="M9.8 19v-4.6h4.4V19"/></svg>
+        总览 <span class="mini">home</span>
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M17.2 8.2a3.6 3.6 0 0 1 0 4.6"/><path d="M10 8.2a3.6 3.6 0 0 0 0 4.6"/></svg>
+        自动息屏
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M4 10v4h3.2l4.3 3.4V6.6L7.2 10H4Z"/><path d="M15.3 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>
+        音频去向
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><path d="M16.8 13.6v6.4M13.6 16.8h6.4"/></svg>
+        更多功能 <span class="mini">soon</span>
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.3M12 18.7V21M3 12h2.3M18.7 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+        设置
+      </div>
+    </nav>
+
+    <div class="side-quote">
+      <div class="quote-moon">
+        <svg viewBox="0 0 44 34" fill="none"><path d="M25 4a13.5 13.5 0 1 0 12.5 18.4A11.4 11.4 0 0 1 25 4Z" fill="#fff7e2" opacity=".95"/><path d="M8 9l1.2 3.1L12.3 13l-3.1 1.2L8 17.3l-1.2-3.1L3.7 13l3.1-.9L8 9Z" fill="#ffe6b8"/><circle cx="36" cy="8" r="1.6" fill="#fff"/><circle cx="39" cy="22" r="1.1" fill="#fff"/></svg>
+        <span class="quote-jp">おやすみ、いい夢を。</span>
+      </div>
+      <div class="quote-cn">串流开始后，星音会替你熄灯、守夜。</div>
+    </div>
+    <div class="side-foot">HoshiOto v0.1.0 · 概念预览</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <svg class="petal-deco a" viewBox="0 0 110 80" fill="none"><path d="M10 30 C22 6 48 4 56 20 C40 38 22 42 10 30Z" fill="#f6c4d2" opacity=".8"/><path d="M70 58 C78 42 98 40 104 50 C94 64 80 68 70 58Z" fill="#f3b7c8" opacity=".65"/><path d="M58 18 C64 8 76 8 78 14 C72 22 64 24 58 18Z" fill="#f9d2dd" opacity=".8"/></svg>
+    <svg class="petal-deco b" viewBox="0 0 86 90" fill="none"><path d="M20 30 C36 6 62 8 68 24 C50 40 32 42 20 30Z" fill="#f6c4d2" opacity=".7"/><path d="M14 62 C24 48 44 50 48 62 C36 74 22 74 14 62Z" fill="#f3b7c8" opacity=".5"/></svg>
+
+    <header class="top">
+      <div class="crumb"><h2>总览</h2><span>Overview</span></div>
+      <div class="top-right">
+        <div class="sun-pill"><span class="dot"></span> Sunshine 已连接</div>
+        <div class="winctl">
+          <span class="wbtn"><svg viewBox="0 0 12 12"><path d="M1.5 6h9"/></svg></span>
+          <span class="wbtn"><svg viewBox="0 0 12 12"><rect x="1.8" y="1.8" width="8.4" height="8.4" rx="1.2"/></svg></span>
+          <span class="wbtn close"><svg viewBox="0 0 12 12"><path d="M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6"/></svg></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Now streaming · 正在串流</div>
+        <h1>今晚的串流，<br><em>交给星音来守护吧。</em></h1>
+        <p class="hero-sub">显示器已经安稳入睡，声音正一同前往你看得见的地方。</p>
+        <div class="hero-chips">
+          <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="m9 10.4 2 2 3.8-4"/></svg> 显示器 · 已通过 DDC/CI 息屏</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.2l4.3 3.4V6.6L7.2 10H4Z"/><path d="M15.3 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18 6.8a7.6 7.6 0 0 1 0 10.4"/></svg> 声音 · 同时输出</span>
+        </div>
+        <div class="hero-foot">
+          <span class="timer"><i class="pulse"></i> 已守护 <b>00:24:18</b></span>
+          <span class="ghost"><svg viewBox="0 0 24 24"><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.6"/></svg> 叫醒显示器</span>
+        </div>
+      </div>
+      <div class="hero-art"><img src="../assets/art/sakura-cat.svg" alt=""></div>
+    </section>
+
+    <!-- AUDIO -->
+    <section>
+      <div class="sec-head">
+        <div class="sec-title">
+          <svg class="orn" viewBox="0 0 24 24"><path d="M12 2c1.8 5.4 4.6 8.2 10 10-5.4 1.8-8.2 4.6-10 10-1.8-5.4-4.6-8.2-10-10 5.4-1.8 8.2-4.6 10-10Z" fill="currentColor"/></svg>
+          <h3>音频去向</h3><span class="en">Sound Route</span>
+        </div>
+        <div class="hint">串流开始时自动切换 · 结束后恢复原设备</div>
+      </div>
+
+      <div class="card audio-card">
+        <div class="modes">
+          <div class="mode selected">
+            <div class="m-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="11.5" height="9.5" rx="2"/><path d="M5.4 17.4h5.8M8.3 13.5v3.9"/><path d="M16.4 9c1.2 1.4 1.2 4.2 0 5.6"/><path d="M19.2 6.8c2.2 2.6 2.2 7.8 0 10.4"/></svg></div>
+            <div>
+              <div class="m-name">同时 <span class="tag-rec">推荐</span></div>
+              <div class="m-desc">电脑与串流设备一起发声</div>
+            </div>
+            <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+          </div>
+          <div class="mode">
+            <div class="m-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/><path d="M15.2 8.3a3.6 3.6 0 0 1 0 4.4"/><circle cx="9.4" cy="10.5" r="1.5"/></svg></div>
+            <div>
+              <div class="m-name">仅电脑</div>
+              <div class="m-desc">只在电脑的扬声器播放</div>
+            </div>
+            <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+          </div>
+          <div class="mode">
+            <div class="m-ico"><svg viewBox="0 0 24 24"><path d="M4.4 14.6v-2.2a7.6 7.6 0 0 1 15.2 0v2.2"/><rect x="2.8" y="13.4" width="4.6" height="6.8" rx="2.3"/><rect x="16.6" y="13.4" width="4.6" height="6.8" rx="2.3"/><path d="M19.2 20.2a3 3 0 0 1-3 2.2"/></svg></div>
+            <div>
+              <div class="m-name">仅串流设备</div>
+              <div class="m-desc">只把声音送往串流设备</div>
+            </div>
+            <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="devices">
+          <div class="device">
+            <div class="d-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M13.5 8.2 10 10.6h2.2L11 13.6l3.4-2.6h-2.2l1.3-2.8Z" fill="currentColor" stroke="none"/></svg></div>
+            <div>
+              <div class="dev-k">电脑设备 <span>PC DEVICE</span></div>
+              <div class="dev-v">扬声器 · HECATE G1500 BAR</div>
+            </div>
+            <span class="chev"><svg viewBox="0 0 12 12"><path d="m4 2.2 3.8 3.8L4 9.8"/></svg></span>
+          </div>
+          <div class="device">
+            <div class="d-ico"><svg viewBox="0 0 24 24"><path d="M4.4 14.6v-2.2a7.6 7.6 0 0 1 15.2 0v2.2"/><rect x="2.8" y="13.4" width="4.6" height="6.8" rx="2.3"/><rect x="16.6" y="13.4" width="4.6" height="6.8" rx="2.3"/></svg></div>
+            <div>
+              <div class="dev-k">串流设备 <span>STREAM DEVICE</span></div>
+              <div class="dev-v">Steam Streaming Speakers</div>
+            </div>
+            <span class="chev"><svg viewBox="0 0 12 12"><path d="m4 2.2 3.8 3.8L4 9.8"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM -->
+    <div class="bottom">
+      <!-- screen off -->
+      <div class="card screen">
+        <div class="card-head">
+          <div class="sc-ico"><svg viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="12.6" rx="2.2"/><path d="M8.5 20.2h7M12 16.6v3.6"/><path d="M15.6 7.4a4.4 4.4 0 1 0 3.4 5.9 3.7 3.7 0 0 1-3.4-5.9Z" fill="currentColor" stroke="none"/></svg></div>
+          <div>
+            <h3>自动息屏 <span class="badge ok">✓ 本次已生效</span></h3>
+            <p>串流开始时让显示器安静入睡，结束后再轻轻叫醒它。</p>
+          </div>
+          <div class="toggle"><i></i></div>
+        </div>
+        <div class="methods">
+          <div class="method sel">
+            <div><b>DDC/CI</b><span class="m-sub">硬件关屏 · 首选</span></div>
+            <span class="radio"></span>
+          </div>
+          <div class="method">
+            <div><b>系统息屏</b><span class="m-sub">Windows 息屏命令</span></div>
+            <span class="radio"></span>
+          </div>
+        </div>
+        <div class="fine">
+          <svg viewBox="0 0 24 24"><path d="M4 13.2 9 18l11-12"/></svg>
+          已关闭 2 台显示器 · 仅息屏，不影响串流 · 结束后自动唤醒
+        </div>
+      </div>
+
+      <!-- upcoming -->
+      <div class="card soon">
+        <div class="card-head">
+          <div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M12 3c1.6 4.9 4.1 7.4 9 9-4.9 1.6-7.4 4.1-9 9-1.6-4.9-4.1-7.4-9-9 4.9-1.6 7.4-4.1 9-9Z"/><path d="M19 3v3M17.5 4.5h3"/></svg></div>
+          <div>
+            <h3>更多功能 <span class="badge soon">正在赶来</span></h3>
+            <p>星音会一点点长大，把串流前后的琐事都悄悄做好。</p>
+          </div>
+        </div>
+        <div class="feat-grid">
+          <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M8 9.5h8M8 12.5h5"/></svg>分辨率随串流切换<span class="lock"></span></div>
+          <div class="feat"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.2" r="1.4"/></svg>串流结束自动锁屏<span class="lock"></span></div>
+          <div class="feat"><svg viewBox="0 0 24 24"><path d="M6.5 9.5 12 4l5.5 5.5v9h-11v-9Z"/><path d="M9.5 18.5v-4.4h5v4.4"/></svg>一键启动游戏<span class="lock"></span></div>
+          <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 8h10.5M19.5 8H20M4 16h2.5M11.5 16H20"/><circle cx="17" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg>按游戏切换配置<span class="lock"></span></div>
+        </div>
+        <div class="soon-note">Coming soon — 想先看到哪一个？告诉我们 ♪</div>
+      </div>
+    </div>
+
+    <div class="page-foot"><span>星音 HoshiOto — 安静地守护每一次串流</span><span><em>Changes take effect at the next stream.</em>　·　v0.1.0</span></div>
+  </main>
+</div>
+</body>
+</html>

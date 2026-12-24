@@ -1,0 +1,22 @@
+# Build output
+src/**/bin/
+src/**/obj/
+dist/
+installer/output/
+*.zip
+*-Setup-*.exe
+*.user
+*.suo
+.vs/
+
+# Local working files, logs, private backups and browser test profiles
+work/
+designs/.edge-*/
+designs/assets/
+*.log
+*.sqlite
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

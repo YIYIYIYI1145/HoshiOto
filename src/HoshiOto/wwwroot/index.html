@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星音·逸</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 56 56" aria-hidden="true">
+        <defs><linearGradient id="lgBrand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#fbe9e4"/></linearGradient></defs>
+        <circle cx="28" cy="28" r="27" fill="url(#lgBrand)"/>
+        <circle cx="28" cy="28" r="24.5" fill="none" stroke="#e6b6c2" stroke-width="1"/>
+        <path d="M26 11 C28.2 21.2 31.8 24.8 42 27 C31.8 29.2 28.2 32.8 26 43 C23.8 32.8 20.2 29.2 10 27 C20.2 24.8 23.8 21.2 26 11 Z" fill="#d787a2"/>
+        <circle cx="41" cy="14.5" r="2.2" fill="#e7bb7f"/>
+        <path d="M39 34 C42 34 44 36 44 39" stroke="#d787a2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div><span class="brand-cn">星音·逸</span></div>
+    </div>
+    <div class="side-tag">SUNSHINE 串流助手</div>
+    <div class="side-rule"></div>
+
+    <nav>
+      <button class="nav-item active" data-page="overview">
+        <svg viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V19h11.6V9.8"/><path d="M9.8 19v-4.6h4.4V19"/></svg>
+        <span>总览</span>
+      </button>
+      <button class="nav-item" data-page="screen">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M17.2 8.2a3.6 3.6 0 0 1 0 4.6"/><path d="M10 8.2a3.6 3.6 0 0 0 0 4.6"/></svg>
+        <span>显示与声音</span>
+      </button>
+      <button class="nav-item" data-page="more">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M6 9.5h1M9.5 9.5h1M13 9.5h1M16.5 9.5h1M6 12.5h1M9.5 12.5h1M13 12.5h1M16.5 12.5h1M7.5 15.5h9"/></svg>
+        <span>输入与启动</span>
+      </button>
+      <button class="nav-item" data-page="sunshine">
+        <svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M12 4.5v3M4.8 8l2.1 2.1M19.2 8l-2.1 2.1M2.5 13h2M19.5 13h2"/></svg>
+        <span>Sunshine</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.3M12 18.7V21M3 12h2.3M18.7 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <span class="side-version">星音·逸 <span id="versionSide">v0.1.6</span></span>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="top">
+      <div class="crumb"><h2 id="pageTitle">总览</h2><span id="pageEn">Overview</span></div>
+      <div class="top-right">
+        <div class="sun-wrap">
+          <button class="sun-pill" id="sunPill" type="button" title="Sunshine 服务操作（需要 UAC 管理员确认）">
+            <span class="dot"></span><span id="sunText">Sunshine 已连接</span>
+            <svg class="sun-caret" viewBox="0 0 10 10"><path d="m2 3.6 3 3 3-3"/></svg>
+          </button>
+          <div class="sun-menu hidden" id="sunMenu">
+            <button type="button" id="sunMenuRestart" data-cmd="sunshineServiceRestart">重启 Sunshine</button>
+            <button type="button" id="sunMenuStop" data-cmd="sunshineServiceStop">关闭 Sunshine</button>
+            <button type="button" id="sunMenuStart" data-cmd="sunshineServiceStart">启动 Sunshine</button>
+            <div class="sun-menu-note">需要 UAC 管理员确认</div>
+          </div>
+        </div>
+        <div class="winctl">
+          <button class="wbtn" data-cmd="window.minimize" aria-label="最小化" title="最小化"><svg viewBox="0 0 12 12"><path d="M1.5 6h9"/></svg></button>
+          <button class="wbtn close" data-cmd="window.close" aria-label="关闭到托盘" title="关闭"><svg viewBox="0 0 12 12"><path d="M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="pages">
+
+      <!-- ================= OVERVIEW ================= -->
+      <section class="page active" id="page-overview">
+        <div class="card overview-deploy hidden" id="overviewDeploy">
+          <div class="overview-deploy-head">
+            <span class="overview-deploy-mark"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M12 4.5v3M4.8 8l2.1 2.1M19.2 8l-2.1 2.1M2.5 13h2M19.5 13h2"/></svg></span>
+            <div class="grow">
+              <h3 id="overviewDeployTitle">还没安装 Sunshine</h3>
+              <p id="overviewDeploySummary">先安装 Sunshine，才能用 Moonlight 串流到这台电脑。</p>
+            </div>
+            <button type="button" class="btn-tiny" data-cmd="gotoSunshinePage">打开 Sunshine 页</button>
+          </div>
+          <div class="sunshine-actions overview-deploy-actions">
+            <button type="button" class="btn-soft" data-cmd="sunshineInstallMsi">官方 MSI 一键安装</button>
+            <button type="button" class="btn-ghost" data-cmd="sunshineInstallWinget">winget 一键安装</button>
+          </div>
+          <div class="sunshine-progress hidden" id="overviewDeployProgress"><i id="overviewDeployProgressBar"></i></div>
+          <div class="sunshine-msg" id="overviewDeployMsg"></div>
+          <div class="sunshine-generated hidden" id="overviewDeployGenerated"></div>
+        </div>
+
+        <section class="block perf-block perf-block-top">
+          <div class="sec-head">
+            <div class="sec-title">
+              <svg class="orn" viewBox="0 0 24 24"><path d="M12 2c1.8 5.4 4.6 8.2 10 10-5.4 1.8-8.2 4.6-10 10-1.8-5.4-4.6-8.2-10-10 5.4-1.8 8.2-4.6 10-10Z" fill="currentColor"/></svg>
+              <h3>串流性能信息</h3><span class="en">Stream Stats</span>
+            </div>
+            <div class="perf-tools">
+              <span class="hint" id="perfHint">串流时自动刷新 · 每秒</span>
+              <button class="btn-tiny" id="btnPerfPicker" type="button">显示项</button>
+            </div>
+          </div>
+          <div class="card perf-card">
+            <div class="perf-grid" id="perfGrid"></div>
+            <div class="perf-note" id="perfNote">分辨率、帧率、编码、音频与刷新率来自 Sunshine 日志；流量与实时吞吐为本机网卡近似值（含少量其他网络流量）。</div>
+            <div class="perf-picker hidden" id="perfPicker">
+              <div class="perf-picker-head">
+                <b>总览显示哪些性能项</b>
+                <button class="btn-tiny" id="btnPerfAll" type="button">全选</button>
+                <button class="btn-tiny" id="btnPerfClose" type="button">完成</button>
+              </div>
+              <div class="perf-checks" id="perfChecks"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="hero" id="hero">
+          <div class="hero-status">
+            <div class="status-line"><span class="status-dot" id="heroDot"></span><span id="heroStatus">正在串流</span></div>
+            <div class="hero-chips" id="heroChips"></div>
+          </div>
+          <div class="hero-side">
+            <div class="hero-side-label" id="heroClockLabel">本次串流</div>
+            <div class="hero-clock" id="heroClock">00:00:00</div>
+            <div class="hero-actions">
+              <button class="ghost" id="btnWake" data-cmd="wakeScreen">
+                <svg viewBox="0 0 24 24"><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.6"/></svg>
+                叫醒显示器
+              </button>
+              <button class="ghost danger" id="btnEndStream" data-cmd="endStream" type="button" title="结束当前串流">
+                <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                结束串流
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <div class="sec-title">
+              <svg class="orn" viewBox="0 0 24 24"><path d="M12 2c1.8 5.4 4.6 8.2 10 10-5.4 1.8-8.2 4.6-10 10-1.8-5.4-4.6-8.2-10-10 5.4-1.8 8.2-4.6 10-10Z" fill="currentColor"/></svg>
+              <h3>音频去向</h3><span class="en">Sound Route</span>
+            </div>
+            <div class="hint" id="audioHint">串流开始时自动切换 · 结束后恢复原设备</div>
+          </div>
+
+          <div class="card audio-card">
+            <div class="modes">
+              <button class="mode" data-cmd="setAudioMode" data-value="both">
+                <span class="m-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="11.5" height="9.5" rx="2"/><path d="M5.4 17.4h5.8M8.3 13.5v3.9"/><path d="M16.4 9c1.2 1.4 1.2 4.2 0 5.6"/><path d="M19.2 6.8c2.2 2.6 2.2 7.8 0 10.4"/></svg></span>
+                <span class="m-text"><span class="m-name">同时 <span class="tag-rec">推荐</span></span><span class="m-desc">电脑与串流设备一起发声</span></span>
+                <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+              </button>
+              <button class="mode" data-cmd="setAudioMode" data-value="pc">
+                <span class="m-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/><path d="M15.2 8.3a3.6 3.6 0 0 1 0 4.4"/><circle cx="9.4" cy="10.5" r="1.5"/></svg></span>
+                <span class="m-text"><span class="m-name">仅电脑</span><span class="m-desc">只在电脑的扬声器播放</span></span>
+                <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+              </button>
+              <button class="mode" data-cmd="setAudioMode" data-value="stream">
+                <span class="m-ico"><svg viewBox="0 0 24 24"><path d="M4.4 14.6v-2.2a7.6 7.6 0 0 1 15.2 0v2.2"/><rect x="2.8" y="13.4" width="4.6" height="6.8" rx="2.3"/><rect x="16.6" y="13.4" width="4.6" height="6.8" rx="2.3"/></svg></span>
+                <span class="m-text"><span class="m-name">仅串流设备</span><span class="m-desc">只把声音送往串流设备</span></span>
+                <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+              </button>
+            </div>
+            <div class="divider"></div>
+            <div class="device-row">
+              <span class="d-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M13.5 8.2 10 10.6h2.2L11 13.6l3.4-2.6h-2.2l1.3-2.8Z" fill="currentColor" stroke="none"/></svg></span>
+              <div class="dev-copy">
+                <span class="dev-k">电脑播放设备 <em>PC OUTPUT</em></span>
+                <div class="select-wrap">
+                  <select class="dev-select js-pc-device" aria-label="电脑播放设备"></select>
+                  <svg class="sel-chevron" viewBox="0 0 12 12"><path d="m2.4 4.2 3.6 3.6 3.6-3.6"/></svg>
+                </div>
+              </div>
+              <span class="device-note" id="overviewDeviceNote">Sunshine 会捕获这台设备的声音</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="bottom">
+          <section class="card screen-card">
+            <div class="card-head">
+              <div class="sc-ico"><svg viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="12.6" rx="2.2"/><path d="M8.5 20.2h7M12 16.6v3.6"/><path d="M15.6 7.4a4.4 4.4 0 1 0 3.4 5.9 3.7 3.7 0 0 1-3.4-5.9Z" fill="currentColor" stroke="none"/></svg></div>
+              <div class="grow">
+                <h3>自动息屏 <span class="badge ok" id="screenBadge">已启用</span></h3>
+                <p>串流开始时关闭显示器，结束后自动唤醒。</p>
+              </div>
+              <button class="toggle" data-toggle="autoScreenOff" aria-label="串流时自动息屏" aria-pressed="true"><i></i></button>
+            </div>
+            <div class="methods">
+              <button class="method" data-cmd="setScreenMethod" data-value="ddc">
+                <span><b>DDC/CI</b><span class="m-sub">硬件关屏 · 首选</span></span>
+                <span class="radio"></span>
+              </button>
+              <button class="method" data-cmd="setScreenMethod" data-value="system">
+                <span><b>系统息屏</b><span class="m-sub">Windows 息屏命令</span></span>
+                <span class="radio"></span>
+              </button>
+            </div>
+            <div class="fine">
+              <svg viewBox="0 0 24 24"><path d="M4 13.2 9 18l11-12"/></svg>
+              <span id="screenFine">已检测到 2 台显示器</span>
+            </div>
+          </section>
+
+          <section class="card quick-card">
+            <div class="card-head">
+              <div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M12 3c1.6 4.9 4.1 7.4 9 9-4.9 1.6-7.4 4.1-9 9-1.6-4.9-4.1-7.4-9-9 4.9-1.6 7.4-4.1 9-9Z"/><path d="M19 3v3M17.5 4.5h3"/></svg></div>
+              <div class="grow"><h3>串流工具</h3></div>
+              <button class="btn-tiny" data-page-jump="more">更多设置</button>
+            </div>
+            <div class="quick-list">
+              <div class="quick-row"><span>屏幕键盘</span><div class="seg-ctrl seg-small" data-seg="keyboardMode" aria-label="屏幕键盘开启方式"><button type="button" class="seg-btn" data-cmd="setScreenKeyboardMode" data-value="off">关</button><button type="button" class="seg-btn" data-cmd="setScreenKeyboardMode" data-value="on">开</button><button type="button" class="seg-btn" data-cmd="setScreenKeyboardMode" data-value="auto">自动</button></div></div>
+              <div class="quick-row"><span>串流结束自动锁屏</span><button class="toggle" data-toggle="lockOnStreamEnd" aria-label="串流结束自动锁屏" aria-pressed="false"><i></i></button></div>
+              <div class="quick-row"><span>分辨率随串流切换</span><button class="toggle" data-toggle="resolutionSwitch" aria-label="分辨率随串流切换" aria-pressed="false"><i></i></button></div>
+              <div class="quick-row"><span>Steam 大屏模式</span><button class="toggle" data-toggle="steamBigPicture" aria-label="串流时启动 Steam 大屏模式" aria-pressed="false"><i></i></button></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= AV: DISPLAY & SOUND ================= -->
+      <section class="page" id="page-screen">
+        <div class="card av-presets">
+          <div class="av-presets-head">
+            <div class="sec-title">
+              <svg class="orn" viewBox="0 0 24 24"><path d="M12 2c1.8 5.4 4.6 8.2 10 10-5.4 1.8-8.2 4.6-10 10-1.8-5.4-4.6-8.2-10-10 5.4-1.8 8.2-4.6 10-10Z" fill="currentColor"/></svg>
+              <h3>音画效果</h3><span class="en">Quick Profiles</span>
+            </div>
+            <span class="hint">点一下，同时应用息屏与音频去向</span>
+          </div>
+          <div class="av-preset-grid">
+            <button type="button" class="av-preset" data-av-preset="desktop">
+              <span class="av-preset-top"><b>桌面模式</b><span class="av-check"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span></span>
+              <em>息屏关 · 音频同时</em>
+            </button>
+            <button type="button" class="av-preset" data-av-preset="quiet">
+              <span class="av-preset-top"><b>静音串流</b><span class="av-check"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span></span>
+              <em>息屏关 · 仅串流设备</em>
+            </button>
+            <button type="button" class="av-preset" data-av-preset="immersive">
+              <span class="av-preset-top"><b>沉浸游戏</b><span class="av-check"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span></span>
+              <em>息屏开 · 仅串流设备</em>
+            </button>
+            <button type="button" class="av-preset" data-av-preset="shared">
+              <span class="av-preset-top"><b>客厅共享</b><span class="av-check"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span></span>
+              <em>息屏开 · 音频同时</em>
+            </button>
+          </div>
+        </div>
+
+        <div class="av-grid">
+        <div class="card panel screen-panel">
+          <div class="panel-row">
+            <div class="sc-ico big"><svg viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="12.6" rx="2.2"/><path d="M8.5 20.2h7M12 16.6v3.6"/><path d="M15.6 7.4a4.4 4.4 0 1 0 3.4 5.9 3.7 3.7 0 0 1-3.4-5.9Z" fill="currentColor" stroke="none"/></svg></div>
+            <div class="grow">
+              <h3 class="panel-title">自动息屏 <span class="badge ok" id="screenStateBadge">已启用</span></h3>
+              <p class="panel-desc">串流开始时关闭显示器，结束后自动唤醒。</p>
+            </div>
+            <button class="toggle big" data-toggle="autoScreenOff" aria-label="串流时自动息屏" aria-pressed="true"><i></i></button>
+          </div>
+
+          <div class="divider-line"></div>
+          <div class="sub-label">息屏方式</div>
+          <div class="methods large">
+            <button class="method" data-cmd="setScreenMethod" data-value="ddc">
+              <span class="method-ico"><svg viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="12.6" rx="2.2"/><path d="M8.5 20.2h7M12 16.6v3.6"/><path d="M9 10.5h6M12 7.5v6"/></svg></span>
+              <span class="method-copy"><b>DDC/CI 硬件关屏</b><span class="m-sub">让显示器直接进入休眠 · 首选</span></span>
+              <span class="radio"></span>
+            </button>
+            <button class="method" data-cmd="setScreenMethod" data-value="system">
+              <span class="method-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M15.8 8.3a3.4 3.4 0 1 0 2.6 4.5 2.9 2.9 0 0 1-2.6-4.5Z" fill="currentColor" stroke="none"/></svg></span>
+              <span class="method-copy"><b>系统息屏</b><span class="m-sub">Windows 息屏命令</span></span>
+              <span class="radio"></span>
+            </button>
+          </div>
+
+          <button class="checkline" data-toggle="ddcFallback" aria-pressed="true">
+            <span class="checkbox"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+            <span>DDC/CI 不可用或失败时，自动改用系统息屏</span>
+          </button>
+
+          <div class="info-strip">
+            <span class="info-dot"></span>
+            <span id="monitorSummary">检测到 2 台显示器 · 均支持 DDC/CI</span>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-soft" id="btnTestScreen" data-cmd="testScreenOff">
+              <svg viewBox="0 0 24 24"><path d="M8 5.6v12.8l10-6.4-10-6.4Z"/></svg>
+              测试一下 <span class="btn-sub">约 4 秒后自动亮起</span>
+            </button>
+            <button class="btn-ghost" data-cmd="wakeScreen">叫醒显示器</button>
+          </div>
+        </div>
+
+<div class="card panel audio-panel">
+          <div class="modes big">
+            <button class="mode" data-cmd="setAudioMode" data-value="both">
+              <span class="m-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="11.5" height="9.5" rx="2"/><path d="M5.4 17.4h5.8M8.3 13.5v3.9"/><path d="M16.4 9c1.2 1.4 1.2 4.2 0 5.6"/><path d="M19.2 6.8c2.2 2.6 2.2 7.8 0 10.4"/></svg></span>
+              <span class="m-text"><span class="m-name">同时 <span class="tag-rec">推荐</span></span><span class="m-desc">电脑与串流设备一起发声</span></span>
+              <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+            </button>
+            <button class="mode" data-cmd="setAudioMode" data-value="pc">
+              <span class="m-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/><path d="M15.2 8.3a3.6 3.6 0 0 1 0 4.4"/><circle cx="9.4" cy="10.5" r="1.5"/></svg></span>
+              <span class="m-text"><span class="m-name">仅电脑</span><span class="m-desc">只在电脑的扬声器播放</span></span>
+              <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+            </button>
+            <button class="mode" data-cmd="setAudioMode" data-value="stream">
+              <span class="m-ico"><svg viewBox="0 0 24 24"><path d="M4.4 14.6v-2.2a7.6 7.6 0 0 1 15.2 0v2.2"/><rect x="2.8" y="13.4" width="4.6" height="6.8" rx="2.3"/><rect x="16.6" y="13.4" width="4.6" height="6.8" rx="2.3"/></svg></span>
+              <span class="m-text"><span class="m-name">仅串流设备</span><span class="m-desc">只把声音送往串流设备</span></span>
+              <span class="pick"><svg viewBox="0 0 12 12"><path d="m2 6.2 2.6 2.6L10 3.4"/></svg></span>
+            </button>
+          </div>
+
+          <div class="divider-line"></div>
+
+          <div class="device-block">
+            <div class="sub-label">电脑播放设备 <span class="sub-label-en">Playback device</span></div>
+            <div class="device-row">
+              <span class="d-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M13.5 8.2 10 10.6h2.2L11 13.6l3.4-2.6h-2.2l1.3-2.8Z" fill="currentColor" stroke="none"/></svg></span>
+              <div class="dev-copy">
+                <div class="select-wrap">
+                  <select class="dev-select js-pc-device" aria-label="电脑播放设备"></select>
+                  <svg class="sel-chevron" viewBox="0 0 12 12"><path d="m2.4 4.2 3.6 3.6 3.6-3.6"/></svg>
+                </div>
+              </div>
+              <span class="device-note">你在这台设备上听到声音</span>
+            </div>
+          </div>
+
+          <div class="device-block mic-block">
+            <div class="sub-label">电脑麦克风 <span class="sub-label-en">PC Microphone</span></div>
+            <div class="device-row">
+              <span class="d-ico"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M8.5 21h7"/></svg></span>
+              <div class="dev-copy">
+                <div class="select-wrap">
+                  <select class="dev-select js-mic-pc-device" aria-label="电脑麦克风"></select>
+                  <svg class="sel-chevron" viewBox="0 0 12 12"><path d="m2.4 4.2 3.6 3.6 3.6-3.6"/></svg>
+                </div>
+              </div>
+              <span class="device-note">非串流时的默认麦克风</span>
+            </div>
+          </div>
+
+          <div class="device-block mic-block second">
+            <div class="sub-label">串流麦克风 <span class="sub-label-en">Streaming Microphone</span></div>
+            <div class="device-row">
+              <span class="d-ico"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M8.5 21h7"/><path d="M19 4.5a10 10 0 0 1 0 11" stroke-dasharray="1.5 2.4"/></svg></span>
+              <div class="dev-copy">
+                <div class="select-wrap">
+                  <select class="dev-select js-mic-stream-device" aria-label="串流麦克风"></select>
+                  <svg class="sel-chevron" viewBox="0 0 12 12"><path d="m2.4 4.2 3.6 3.6 3.6-3.6"/></svg>
+                </div>
+              </div>
+              <span class="device-note">串流时自动切换，结束后恢复</span>
+            </div>
+          </div>
+
+          <div class="helper-block" id="helperBlock">
+            <div class="sub-label">静默捕获设备 <span class="sub-label-en">For PC-only mode</span></div>
+            <div class="device-row">
+              <span class="d-ico"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.2l4.3 3.4V6.6L7.2 10H4Z"/><path d="M15.3 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18 6.8a7.6 7.6 0 0 1 0 10.4"/></svg></span>
+              <div class="dev-copy">
+                <div class="select-wrap">
+                  <select class="dev-select js-helper-device" aria-label="静默捕获设备"></select>
+                  <svg class="sel-chevron" viewBox="0 0 12 12"><path d="m2.4 4.2 3.6 3.6 3.6-3.6"/></svg>
+                </div>
+              </div>
+              <span class="device-note">仅「仅电脑」模式使用</span>
+            </div>
+            <p class="helper-desc">「仅电脑」模式会临时用这台设备让 Sunshine 静默捕获。</p>
+          </div>
+
+          <div class="notice-inline" id="audioPageNotice"></div>
+        </div>
+        </div>
+
+        <div class="duo-grid">
+          <div class="card tool-card">
+            <div class="tool-head">
+              <div class="tool-ico"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.2" r="1.4"/></svg></div>
+              <h3>串流结束自动锁屏</h3>
+              <button class="toggle" data-toggle="lockOnStreamEnd" aria-label="串流结束自动锁屏" aria-pressed="false"><i></i></button>
+            </div>
+            <p>串流结束后自动锁定电脑。</p>
+          </div>
+
+          <div class="card tool-card">
+            <div class="tool-head">
+              <div class="tool-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M8 9.5h8M8 12.5h5"/></svg></div>
+              <h3>分辨率随串流切换</h3>
+              <button class="toggle" data-toggle="resolutionSwitch" aria-label="分辨率随串流切换" aria-pressed="false"><i></i></button>
+            </div>
+            <p>串流开始时切换分辨率，结束后恢复。</p>
+            <div class="tool-select-row">
+              <span>串流分辨率</span>
+              <div class="select-wrap">
+                <select class="dev-select js-resolution-select" aria-label="串流分辨率"></select>
+                <svg class="sel-chevron" viewBox="0 0 12 12"><path d="m2.4 4.2 3.6 3.6 3.6-3.6"/></svg>
+              </div>
+            </div>
+            <div class="tool-current" id="currentResolutionText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INPUT & LAUNCH ================= -->
+      <section class="page" id="page-more">
+        <div class="tools-grid tools-grid-two">
+          <div class="card tool-card">
+            <div class="tool-head">
+              <div class="tool-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M6 9.5h1M9.5 9.5h1M13 9.5h1M16.5 9.5h1M6 12.5h1M9.5 12.5h1M13 12.5h1M16.5 12.5h1M7.5 15.5h9"/></svg></div>
+              <h3>屏幕键盘</h3>
+              <div class="seg-ctrl" data-seg="keyboardMode" aria-label="屏幕键盘开启方式"><button type="button" class="seg-btn" data-cmd="setScreenKeyboardMode" data-value="off">关</button><button type="button" class="seg-btn" data-cmd="setScreenKeyboardMode" data-value="on">开</button><button type="button" class="seg-btn" data-cmd="setScreenKeyboardMode" data-value="auto">自动</button></div>
+            </div>
+            <p>关：不自动呼出；开：点击输入框就呼出；自动：只在串流时呼出，串流结束自动关闭。三种模式下都可用下方按钮手动呼出。</p>
+            <div class="tool-action kb-card-foot">
+              <button class="btn-tiny" data-cmd="toggleKeyboard" id="btnKeyboard">显示屏幕键盘</button>
+              <div class="kb-theme-pick">
+                <span>键盘样式</span>
+                <div class="select-wrap">
+                  <select class="dev-select js-keyboard-theme" aria-label="键盘样式"></select>
+                  <svg class="sel-chevron" viewBox="0 0 12 12"><path d="m2.4 4.2 3.6 3.6 3.6-3.6"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card tool-card">
+            <div class="tool-head">
+              <div class="tool-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.2v7.6l6.2-3.8L10 8.2Z" fill="currentColor" stroke="none"/></svg></div>
+              <h3>Steam 大屏模式</h3>
+              <button class="toggle" data-toggle="steamBigPicture" aria-label="串流时启动 Steam 大屏模式" aria-pressed="false"><i></i></button>
+            </div>
+            <p>串流开始时自动启动 Steam 大屏模式。</p>
+          </div>
+        </div>
+
+        <div class="card keyboard-help">
+          <h4>星音键盘小抄</h4>
+          <div class="kb-help-grid">
+            <span><b>拖动</b> 按住键盘顶栏的空白处拖动；串流时也可以拖动</span>
+            <span><b>剪贴板</b> 顶栏「剪贴板」：最近复制的内容，点一下直接粘贴</span>
+            <span><b>样式</b> 上方「键盘样式」：简约白 / 奶油粉 / 薄荷 / 玻璃蓝</span>
+            <span><b>长按空格</b> 语音输入（呼出 Windows 听写 Win+H）</span>
+            <span><b>长按退格</b> 连续删除</span>
+            <span><b>长按字母 + 左右拖</b> 第一排 数字/大写；第二、三排 符号/大写</span>
+            <span><b>中文拼音</b> 用系统微软拼音候选选词；「中 / 英」切换输入语言</span>
+          </div>
+        </div>
+
+              </section>
+
+      <!-- ================= SUNSHINE ================= -->
+      <section class="page" id="page-sunshine">
+        <div class="sunshine-hero card">
+          <div class="sunshine-hero-main">
+            <div class="tool-ico sunshine-logo"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M12 4.5v3M4.8 8l2.1 2.1M19.2 8l-2.1 2.1M2.5 13h2M19.5 13h2"/></svg></div>
+            <div class="grow">
+              <h3>Sunshine</h3>
+              <div class="sunshine-status-line"><span class="sunshine-dot" id="sunshineDot"></span><span id="sunshineSummary">正在检测 Sunshine…</span></div>
+            </div>
+            <button class="btn-tiny" data-cmd="sunshineRefresh" type="button">重新检测</button>
+          </div>
+          <button class="btn-ghost" data-cmd="openSunshineWeb" type="button">打开 Web UI</button>
+        </div>
+
+        <div class="sunshine-top-grid">
+          <div class="card sunshine-panel">
+            <div class="sunshine-panel-title">一键部署</div>
+            <div class="sunshine-actions">
+              <button class="btn-soft" data-cmd="sunshineInstallMsi" type="button">官方 MSI 一键安装</button>
+              <button class="btn-ghost" data-cmd="sunshineInstallWinget" type="button">winget 一键安装</button>
+            </div>
+            <div class="sunshine-progress hidden" id="sunshineProgress"><i id="sunshineProgressBar"></i></div>
+            <div class="sunshine-msg" id="sunshineDeployMsg"></div>
+            <div class="sunshine-generated hidden" id="sunshineGenerated"></div>
+          </div>
+
+          <div class="card sunshine-panel">
+            <div class="sunshine-panel-title">账号连接</div>
+            <div class="sunshine-auth-row">
+              <input class="sun-input" id="sunshineUser" type="text" placeholder="用户名" autocomplete="username">
+              <input class="sun-input" id="sunshinePass" type="password" placeholder="密码" autocomplete="current-password">
+              <button class="btn-soft" data-cmd="sunshineConfigLogin" type="button">连接</button>
+            </div>
+            <label class="sunshine-remember"><input type="checkbox" id="sunshineRemember"> 记住账号密码（Windows DPAPI 加密）</label>
+            <div class="sunshine-msg" id="sunshineConfigMsg"></div>
+          </div>
+        </div>
+
+        <div class="sunshine-bottom-grid">
+          <div class="card sunshine-panel sunshine-config-panel">
+            <div class="sunshine-panel-title">配置 <span>仅提交修改过的字段</span></div>
+            <div class="sunshine-empty" id="sunshineConfigEmpty">连接后读取 Sunshine 配置。</div>
+            <div class="sunshine-fields" id="sunshineFields"></div>
+            <div class="sunshine-save-row hidden" id="sunshineSaveRow">
+              <button class="btn-soft" data-cmd="sunshineConfigSave" type="button">保存修改</button>
+              <span>部分设置需重启 Sunshine 后生效。</span>
+            </div>
+          </div>
+
+          <div class="card sunshine-panel sunshine-pin-panel">
+            <div class="sunshine-panel-title">PIN 配对 <span>在 Moonlight 发起配对后在此输入 PIN</span></div>
+            <div class="sunshine-pairings" id="sunshinePairings"></div>
+            <div class="sunshine-pin-row">
+              <input class="sun-input sunshine-pin-input" id="sunshinePin" type="text" inputmode="numeric" maxlength="4" placeholder="4 位 PIN" autocomplete="off">
+              <button class="btn-soft" data-cmd="sunshinePinSubmit" type="button">配对</button>
+            </div>
+            <div class="sunshine-msg" id="sunshinePairingMsg"></div>
+            <div class="sunshine-pair-warning hidden" id="sunshinePairWarning">
+              <span id="sunshinePairWarningText"></span>
+              <button type="button" class="btn-tiny" data-cmd="sunshineRepairPairings">修复重复配对</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card sunshine-panel sunshine-clients-panel">
+          <div class="sunshine-panel-title">Moonlight 控制端推荐 <span>官方稳定版 · 点击下载</span></div>
+          <div class="moonlight-grid">
+            <div class="moonlight-item">
+              <div class="moonlight-head">
+                <span class="moonlight-os moonlight-pc">PC</span>
+                <div><b>Moonlight PC</b><em>Windows 安装版 · v6.2.0</em></div>
+              </div>
+              <div class="moonlight-actions">
+                <button class="btn-soft" data-cmd="downloadMoonlightPc" type="button">下载 Windows 安装版</button>
+                <button class="btn-tiny" data-cmd="downloadMoonlightPcPortable" type="button">x64 便携版</button>
+              </div>
+            </div>
+            <div class="moonlight-item">
+              <div class="moonlight-head">
+                <span class="moonlight-os moonlight-android">安卓</span>
+                <div><b>Moonlight Android</b><em>普通版 APK · v12.2</em></div>
+              </div>
+              <div class="moonlight-actions">
+                <button class="btn-soft" data-cmd="downloadMoonlightAndroid" type="button">下载 APK</button>
+                <button class="btn-tiny" data-cmd="openMoonlightAndroidPlay" type="button">Google Play</button>
+              </div>
+            </div>
+            <div class="moonlight-item">
+              <div class="moonlight-head">
+                <span class="moonlight-os moonlight-ios">iOS</span>
+                <div><b>Moonlight iOS / tvOS</b><em>App Store · v9.0.2</em></div>
+              </div>
+              <div class="moonlight-actions">
+                <button class="btn-soft" data-cmd="openMoonlightIos" type="button">前往 App Store</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= SETTINGS ================= -->
+      <section class="page" id="page-settings">
+        <div class="card ui-theme-card">
+          <div class="ui-theme-head"><h4>界面主题</h4><span>选择主界面的配色风格</span></div>
+          <div class="ui-theme-options" data-ui-theme>
+            <button type="button" class="ui-theme-opt" data-cmd="setUiTheme" data-value="pink">
+              <span class="ui-theme-swatch ui-theme-swatch-pink"></span>
+              <span class="ui-theme-copy"><b>奶油粉</b><em>柔和 · 默认主题</em></span>
+            </button>
+            <button type="button" class="ui-theme-opt" data-cmd="setUiTheme" data-value="white">
+              <span class="ui-theme-swatch ui-theme-swatch-white"></span>
+              <span class="ui-theme-copy"><b>简约白</b><em>干净 · 留白</em></span>
+            </button>
+            <button type="button" class="ui-theme-opt" data-cmd="setUiTheme" data-value="black">
+              <span class="ui-theme-swatch ui-theme-swatch-black"></span>
+              <span class="ui-theme-copy"><b>简约黑</b><em>沉浸 · 深色</em></span>
+            </button>
+            <button type="button" class="ui-theme-opt" data-cmd="setUiTheme" data-value="warm">
+              <span class="ui-theme-swatch ui-theme-swatch-warm"></span>
+              <span class="ui-theme-copy"><b>暖阳</b><em>柔和 · 暖色</em></span>
+            </button>
+            <button type="button" class="ui-theme-opt" data-cmd="setUiTheme" data-value="forest">
+              <span class="ui-theme-swatch ui-theme-swatch-forest"></span>
+              <span class="ui-theme-copy"><b>森绿</b><em>清新 · 护眼</em></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card settings-card">
+            <h4>启动与托盘</h4>
+            <div class="setting-row">
+              <div><b>开机自动启动</b><span>登录 Windows 后自动在后台运行</span></div>
+              <button class="toggle" data-toggle="autoStart" aria-label="开机自动启动" aria-pressed="false"><i></i></button>
+            </div>
+            <div class="setting-row">
+              <div><b>启动时最小化到托盘</b><span>开机启动后不弹出主窗口</span></div>
+              <button class="toggle" data-toggle="startMinimized" aria-label="启动时最小化" aria-pressed="false"><i></i></button>
+            </div>
+            <div class="setting-row">
+              <div><b>关闭窗口时最小化到托盘</b><span>点右上角 × 后仍在后台运行</span></div>
+              <button class="toggle" data-toggle="minimizeToTray" aria-label="关闭到托盘" aria-pressed="true"><i></i></button>
+            </div>
+            <div class="setting-row">
+              <div><b>串流状态通知</b><span>串流开始与结束时显示系统通知</span></div>
+              <button class="toggle" data-toggle="notifications" aria-label="串流状态通知" aria-pressed="true"><i></i></button>
+            </div>
+          </div>
+
+          <div class="card settings-card">
+            <h4>文件与设备</h4>
+            <div class="setting-row">
+              <div class="grow"><b>Sunshine 日志</b><span class="path" id="logPathText">自动寻找中…</span></div>
+              <button class="btn-tiny" data-cmd="openSunshineFolder">打开文件夹</button>
+            </div>
+            <div class="setting-row">
+              <div class="grow"><b>星音日志</b><span class="path">用于排查问题的运行记录</span></div>
+              <button class="btn-tiny" data-cmd="openLogFile">查看</button>
+            </div>
+            <div class="setting-row">
+              <div class="grow"><b>配置与数据</b><span class="path">%APPDATA%\HoshiOto</span></div>
+              <button class="btn-tiny" data-cmd="openConfigFolder">打开</button>
+            </div>
+            <div class="setting-row">
+              <div class="grow"><b>重新检测</b><span>刷新播放设备、麦克风与显示器信息</span></div>
+              <button class="btn-tiny" data-cmd="refreshDevices">刷新设备</button>
+            </div>
+            <div class="setting-row">
+              <div class="grow"><b>关于作者</b><span class="path">Bilibili · space.bilibili.com/496646974</span></div>
+              <button class="btn-tiny" data-cmd="openAuthor">打开主页</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card activity-card">
+          <div class="activity-head">
+            <h4>最近活动</h4>
+            <button class="btn-tiny" data-cmd="clearActivity">清空记录</button>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+        </div>
+
+        <div class="settings-foot">
+          <button class="btn-ghost danger" data-cmd="quit">退出星音·逸</button>
+          <span class="settings-ver">星音·逸 <span id="versionSettings">v0.1.6</span></span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="app.js"></script>
+</body>
+</html>

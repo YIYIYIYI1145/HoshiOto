@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星音 HoshiOto · 四款界面风格提案</title>
+<style>
+@font-face{font-family:'Outfit';src:url('../assets/fonts/Outfit.ttf') format('truetype');font-weight:300 800;}
+@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/CormorantGaramond.ttf') format('truetype');font-weight:300 700;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1800px;height:1510px;overflow:hidden;}
+body{padding:50px 56px 40px;color:#303039;
+  background:
+   radial-gradient(900px 500px at 100% 0%, #fceaf0 0%, rgba(252,234,240,0) 60%),
+   radial-gradient(900px 600px at 0% 100%, #e4f3ec 0%, rgba(228,243,236,0) 60%),
+   #f5f2ef;}
+.head{display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px 22px;border-bottom:1px solid #ddd7d0;margin-bottom:28px;}
+.kicker{font-family:'Outfit';font-weight:600;font-size:12px;letter-spacing:.28em;color:#a0918a;}
+h1{font-family:'Noto Serif SC',serif;font-weight:500;font-size:40px;letter-spacing:.06em;color:#2c2c36;margin-top:9px;}
+h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:#b97c91;letter-spacing:.02em;font-size:44px;margin-left:10px;}
+.head-right{text-align:right;font-size:13.5px;color:#8a8284;line-height:1.8;letter-spacing:.03em;}
+.head-right b{display:block;font-family:'Noto Serif SC',serif;font-weight:500;font-size:17px;color:#4a464d;letter-spacing:.1em;margin-bottom:2px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+.tile{background:#fffdfb;border-radius:24px;padding:12px 12px 16px;box-shadow:0 24px 50px -34px rgba(70,58,66,.45);border:1px solid #eee7e2;}
+.shot{border-radius:15px;overflow:hidden;display:block;line-height:0;box-shadow:0 2px 8px rgba(50,40,45,.12);}
+.shot img{width:100%;height:auto;display:block;}
+.cap{display:flex;align-items:center;gap:14px;padding:13px 8px 0;}
+.badge{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;color:#fff;flex:none;}
+.badge.a{background:linear-gradient(140deg,#e7a2b6,#c97b97);}
+.badge.b{background:linear-gradient(140deg,#6e659f,#443d77);}
+.badge.c{background:linear-gradient(140deg,#9bc1f3,#b0a0ee);}
+.badge.d{background:linear-gradient(140deg,#78d2be,#49ad9b);}
+.cap h2{font-family:'Noto Serif SC',serif;font-weight:500;font-size:22px;letter-spacing:.08em;color:#34323c;white-space:nowrap;}
+.cap h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:19px;letter-spacing:.04em;color:#9d9597;margin-left:6px;}
+.cap p{font-size:12.5px;color:#8c8589;letter-spacing:.02em;margin-top:3px;line-height:1.45;}
+.tags{margin-left:auto;display:flex;gap:6px;flex:none;}
+.tag{font-size:11px;letter-spacing:.03em;padding:4px 11px;border-radius:999px;white-space:nowrap;}
+.a .tag,.tags.a .tag{background:#fbe9ee;color:#b36880;border:1px solid #f3d5dd;}
+.tags.b .tag{background:#ece9f8;color:#6b63a1;border:1px solid #dcd5f0;}
+.tags.c .tag{background:#eaf1ff;color:#6c8cc9;border:1px solid #d8e5ff;}
+.tags.d .tag{background:#e2f7f0;color:#3f9180;border:1px solid #c7eee1;}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding:0 6px;font-size:12px;color:#979095;letter-spacing:.05em;}
+.foot b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;color:#a98e99;letter-spacing:.04em;}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="kicker">HOSHIOTO · SUNSHINE COMPANION · UI CONCEPTS</div>
+      <h1>星音 · 四款界面风格提案<em>pick your favorite</em></h1>
+    </div>
+    <div class="head-right">
+      <b>Sunshine 串流伴侣</b>
+      自动息屏（DDC/CI · 系统息屏） ／ 音频去向（同时 · 仅电脑 · 仅串流设备）<br>
+      概念稿 1600 × 1000 · 静态预览 · 可任选其一继续开发
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="tile">
+      <div class="shot"><img src="../shots/A-樱雾茶会.png" alt=""></div>
+      <div class="cap">
+        <span class="badge a">A</span>
+        <div>
+          <h2>樱雾茶会<em>Sakura Mist</em></h2>
+          <p>奶油粉 × 鼠尾草绿 ｜ 手书宋体 × 衬线西文 ｜ 侧边导航 · 午睡小猫</p>
+        </div>
+        <div class="tags a"><span class="tag">温柔</span><span class="tag">和风</span><span class="tag">经典</span></div>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div class="shot"><img src="../shots/B-月夜星台.png" alt=""></div>
+      <div class="cap">
+        <span class="badge b">B</span>
+        <div>
+          <h2>月夜星台<em>Starlit Platform</em></h2>
+          <p>暮色靛蓝 × 月光金 ｜ 星夜玻璃拟态 ｜ 顶部导航 · 观星月兔</p>
+        </div>
+        <div class="tags b"><span class="tag">沉浸</span><span class="tag">梦幻</span><span class="tag">夜色</span></div>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div class="shot"><img src="../shots/C-云朵棉花糖.png" alt=""></div>
+      <div class="cap">
+        <span class="badge c">C</span>
+        <div>
+          <h2>云朵棉花糖<em>Marshmallow Cloud</em></h2>
+          <p>晴空蓝 × 棉花糖紫 ｜ 软萌圆角 × 贴纸感 ｜ 顶部导航 · 串流时间线 · 云朵猫</p>
+        </div>
+        <div class="tags c"><span class="tag">软萌</span><span class="tag">元气</span><span class="tag">云朵</span></div>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div class="shot"><img src="../shots/D-薄荷苏打.png" alt=""></div>
+      <div class="cap">
+        <span class="badge d">D</span>
+        <div>
+          <h2>薄荷苏打<em>Mint Soda</em></h2>
+          <p>薄荷绿 × 柠檬黄 ｜ 杂志感细宋体 × Outfit ｜ 分屏布局 · 汽水猫</p>
+        </div>
+        <div class="tags d"><span class="tag">清新</span><span class="tag">通透</span><span class="tag">夏日</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>星音 HoshiOto · 概念预览 v0.1 —— 四款均为原创设计，插画为手绘 SVG。</span>
+    <b>more features are on the way.</b>
+    <span>A / B / C / D 选一个数字，或告诉我「A 的配色 + B 的布局」也可以 ♪</span>
+  </div>
+</body>
+</html>
