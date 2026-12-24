@@ -74,12 +74,11 @@
 
 ## 运行
 
-- **安装包（推荐）**：双击 `星音·逸-Setup-v0.1.0.exe`，按向导下一步即可。安装到当前用户目录 `%LOCALAPPDATA%\Programs\星音·逸`（无需管理员权限），创建**桌面快捷方式**、**开始菜单项**及卸载项（设置 → 应用，或开始菜单「卸载 星音·逸」）。卸载不会删除 `%APPDATA%\HoshiOto` 里的个人设置。
-- 也可解压 `星音·逸-v0.1.0-win-x64.zip` 后直接双击 `星音·逸.exe`（绿色版，自包含，无需安装 .NET）。
+- **安装包（推荐）**：[下载 HoshiOto-Setup-v0.1.0.exe](https://github.com/YIYIYIYI1145/HoshiOto/releases/download/v0.1.0/HoshiOto-Setup-v0.1.0.exe)。双击按向导下一步即可；安装到当前用户目录 `%LOCALAPPDATA%\Programs\星音·逸`（无需管理员权限），创建**桌面快捷方式**、**开始菜单项**及卸载项（设置 → 应用，或开始菜单「卸载 星音·逸」）。卸载不会删除 `%APPDATA%\HoshiOto` 里的个人设置。
+- **绿色版**：[下载 HoshiOto-v0.1.0-win-x64.zip](https://github.com/YIYIYIYI1145/HoshiOto/releases/download/v0.1.0/HoshiOto-v0.1.0-win-x64.zip)，解压后直接双击 `星音·逸.exe`（自包含，无需安装 .NET）。
 - 主界面侧栏标语已从「SUNSHINE 串流伴侣」改为 **「SUNSHINE 串流助手」**（窗口/托盘标题同步）。
 - 设置页 →「文件与设备」新增 **关于作者**：`Bilibili · space.bilibili.com/496646974`，点「打开主页」在默认浏览器打开 `https://space.bilibili.com/496646974`。修复：前端命令白名单补上 `openAuthor`；已实测用默认 Edge 打开作者主页。
 
-- 解压 `星音·逸-v0.1.0-win-x64.zip` 后双击 **`星音·逸.exe`**（自包含，无需安装 .NET）。
 - `wwwroot/` 必须与 exe 放在同一目录。
 - 关闭窗口默认最小化到托盘；真正退出：托盘右键 →「退出星音·逸」。
 - 配置：`%APPDATA%\HoshiOto\config.json`；日志：`%LOCALAPPDATA%\HoshiOto\hoshioto.log`
