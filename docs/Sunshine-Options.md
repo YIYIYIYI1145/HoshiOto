@@ -2,6 +2,13 @@
 
 > 更新：**星音·逸 v0.1.0 公开发布版** 合并「显示与声音」页、新增 4 个音画效果与 2 个视觉主题、窗口固定 1600×1000，并完成字体/WOFF2 体积优化。内部迭代版本 v0.1.1–v0.1.6 的历史记录保留在下方。
 
+## v0.1.0 启动修复（2026-12-25）
+
+- **复现**：卸载/关闭后，用注册表自启动的 `--minimized` 参数启动 v0.1.0，等待约 1 秒即出现「界面初始化失败：已中止操作 (0x80004004 (E_ABORT))」。本机 `%LOCALAPPDATA%\HoshiOto\hoshioto.log` 中 12-24 05:59、08:46、21:21 及 12-25 11:44 均有同一调用栈：`CoreWebView2Environment.CreateCoreWebView2ControllerAsync(IntPtr ParentWindow)` → `WebView2.InitCoreWebView2Async` → `MainForm.InitWebViewAsync`。手动启动（无 `--minimized`）则成功。
+- **根因**：`MainForm` 构造函数的 `Shown` 事件里，当 `_startMinimized` 时立刻 `HideToTray(false)`；`OnLoad` 才刚启动异步 `InitWebViewAsync()`，`Hide()` 导致父窗口在 WebView2 创建控制器期间被隐藏，触发 `E_ABORT`。初始化失败后没有重试或退出，失败实例仍隐藏在托盘并占用单实例 mutex，之后手动启动只是 SignalExisting→ShowFromTray，UI 仍是空的，必须退出重开。
+- **修复**：删除 `Shown` 中的立即隐藏；把 `HideToTray(false)` 移到首次 `NavigationCompleted` 成功分支（先 `_webReady=true`、更新缩放、发送状态）。失败时显示窗口与错误框，关闭错误框后设置 `_reallyExit=true; Close()` 释放失败实例。`ShowFromTray` 清 `_startMinimized` 防止与延迟隐藏冲突。保留 `--minimized` 的静默自启动语义。
+- **验证**：Debug build 以 `--minimized` 启动后约 8 秒主窗口句柄为 0（已收起到托盘），日志无 ERROR，经 CDP 读得 `readyState=complete`、版本 v0.1.0、当前页 `page-overview`；再运行一次无参数实例，原进程主窗口句柄恢复非 0，说明第二次点击可唤出已启动界面。未改变默认配置与系统自启动注册。
+
 ## v0.1.6 更新与实测
 
 - **显示与声音合并页**：原 `#page-audio` 移除，侧栏只保留「显示与声音」（页面 id `page-screen`），音频设置卡片并排到右侧，底部保留锁屏与分辨率切换。`PAGE_META` 移除 `audio`；`goPage('audio')` 兼容跳转到合并页。新增 `AV_PRESETS`（桌面 / 静音串流 / 沉浸游戏 / 客厅共享）。实测点击「桌面模式」后 `config.json` 写入 `autoScreenOff=false, audioMode=both`；点「沉浸游戏」恢复用户原先的 `true, stream`。

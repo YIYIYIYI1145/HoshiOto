@@ -13,7 +13,7 @@ namespace HoshiOto;
 public sealed class MainForm : Form
 {
     private readonly HoshiService _service;
-    private readonly bool _startMinimized;
+    private bool _startMinimized;
     private readonly bool _debug;
     private readonly WebView2 _web;
     private readonly bool _ownsService;
@@ -88,10 +88,9 @@ public sealed class MainForm : Form
 
         Resize += (_, _) => UpdateZoom();
         DpiChanged += (_, _) => UpdateZoom();
-        Shown += (_, _) =>
-        {
-            if (_startMinimized) HideToTray(showBalloon: false);
-        };
+        // Do not Hide() or set Opacity=0 here for startMinimized. WebView2 controller creation
+        // fails with E_ABORT (0x80004004) when its parent window is hidden or layered during
+        // initialization. Stay visible until NavigationCompleted, then HideToTray() is called.
         FormClosing += OnFormClosingHandler;
         FormClosed += (_, _) => Cleanup();
     }
@@ -225,10 +224,21 @@ public sealed class MainForm : Form
                     _webReady = true;
                     UpdateZoom();
                     SendState();
+                    if (_startMinimized)
+                    {
+                        _startMinimized = false;
+                        HideToTray(showBalloon: false);
+                    }
                 }
                 else
                 {
                     AppLog.Error("WebView 导航失败: " + args.WebErrorStatus);
+                    if (_startMinimized)
+                    {
+                        _startMinimized = false;
+                        ShowInTaskbar = true;
+                        if (!Visible) Show();
+                    }
                 }
             };
             core.NewWindowRequested += (_, args) => { args.Handled = true; };
@@ -238,8 +248,19 @@ public sealed class MainForm : Form
         catch (Exception ex)
         {
             AppLog.Error("初始化 WebView2 失败", ex);
+            _startMinimized = false;
+            try
+            {
+                ShowInTaskbar = true;
+                if (!Visible) Show();
+            }
+            catch { }
             MessageBox.Show("界面初始化失败：\n" + ex.Message, "星音·逸",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+            // Do not keep a half-initialized instance alive: it would hold the single-instance
+            // mutex and swallow the next manual launch. Closing lets the retry start fresh.
+            _reallyExit = true;
+            Close();
         }
         finally
         {
@@ -591,6 +612,7 @@ public sealed class MainForm : Form
         try
         {
             _hiddenToTray = false;
+            _startMinimized = false;
             ShowInTaskbar = true;
             if (!Visible) Show();
             if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
